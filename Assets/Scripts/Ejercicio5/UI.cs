@@ -1,6 +1,6 @@
 using TMPro;
-using UnityEditorInternal;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UI : MonoBehaviour
 {
@@ -15,6 +15,7 @@ public class UI : MonoBehaviour
         potenciaText = GameObject.Find("PotenciaText");
         dispararBoton = GameObject.Find("DispararBoton");
         potenciaSlider = GameObject.Find("PotenciaSlider");
+
     }
 
     static public void IncNumeroBalas()
@@ -35,9 +36,9 @@ public class UI : MonoBehaviour
     static public void NumPotencia() //nuevo
     {
         TextMeshProUGUI potencia = potenciaText.GetComponent<TextMeshProUGUI>();
-        potencia.text = "Potencia: " + Mathf.Round(BotonPotencia.numPotencia).ToString(); //Mathf.Round para que no salgan los decimales en la UI
+        potencia.text = "Potencia: " + Mathf.Round(BotonPotencia.numPotencia).ToString(); //Mathf.Round para que no salgan los decimales
 
-        instancia.potenciaSlider.value = BotonPotencia.numPotencia;
-
+        Slider slider = potenciaSlider.GetComponent<Slider>();
+        slider.value = BotonPotencia.numPotencia;
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class BotonPotencia : MonoBehaviour
 {
@@ -29,7 +30,7 @@ public class BotonPotencia : MonoBehaviour
     {
         if (botonPulsado)
         {
-            numPotencia += 10 * Time.deltaTime;
+            numPotencia += 1 + Time.deltaTime; // * es muy lento
         }
 
         if (numPotencia > 100) 
@@ -54,8 +55,8 @@ public class BotonPotencia : MonoBehaviour
         UI.IncNumeroBalas(); //UI
         UI.NumPotencia();
 
-        Vector3 direccion = cruceta.transform.position - posInicial.transform.position;
-        rb.AddForce(direccion * (numPotencia / 2), ForceMode.Impulse);
+        Vector3 direccion = (cruceta.transform.position - posInicial.transform.position).normalized;
+        rb.AddForce(direccion * numPotencia, ForceMode.Impulse);
     }
 }
 
